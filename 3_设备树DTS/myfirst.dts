@@ -1,0 +1,79 @@
+/dts-v1/;   // 设备树源文件版本声明，必须放在第一行，表示使用 DTS v1 语法
+
+/ {         // 根节点：整个设备树只有一个根节点，所有节点都放在它里面
+    // 根节点 compatible：内核启动时用它匹配 machine_desc
+    // 第一个字符串描述具体开发板，第二个字符串描述 SoC
+    compatible = "fsl,imx6ull-alientek-evk", "fsl,imx6ull";
+
+    // cpus 节点：描述 SoC 内部所有 CPU 核
+    cpus {
+        #address-cells = <1>;   // 子节点 reg 中，地址占 1 个 cell（32 位）
+        #size-cells = <0>;      // 子节点 reg 中，没有长度字段
+
+        // cpu0 节点：描述第 0 个 CPU 核
+        cpu0: cpu@0 {           // cpu0 是标签，cpu@0 是节点名，@0 表示 CPU 编号 0
+            compatible = "arm,cortex-a7";  // 兼容性：ARM Cortex-A7 核
+            device_type = "cpu";           // 设备类型：CPU
+            reg = <0>;                     // CPU 编号为 0
+        };
+    };
+
+    // soc 节点：描述 SoC 内部的外设总线
+    soc {
+        #address-cells = <1>;   // 子节点 reg 中，地址占 1 个 cell
+        #size-cells = <1>;      // 子节点 reg 中，长度占 1 个 cell
+        compatible = "simple-bus";  // 简单总线，内核会自动扫描其子节点
+        ranges;                 // 地址映射：空表示子地址和父地址完全相同
+
+        // ocram 节点：片内 RAM（OCR RAM）
+        ocram: sram@900000 {    // ocram 是标签，sram@900000 是节点名，@ 后是起始地址
+            compatible = "fsl,lpm-sram";  // 兼容性：Freescale 低功耗 SRAM
+            reg = <0x00900000 0x20000>;   // 起始地址 0x00900000，大小 0x20000 = 128KB
+        };
+
+        // aips1 节点：AIPS1 外设总线，范围 0x02000000 ~ 0x020FFFFF
+        aips1: aips-bus@02000000 {
+            compatible = "fsl,aips-bus", "simple-bus";  // AIPS 总线，也是简单总线
+            #address-cells = <1>;   // 子节点 reg 中地址占 1 个 cell
+            #size-cells = <1>;      // 子节点 reg 中长度占 1 个 cell
+            reg = <0x02000000 0x100000>;  // AIPS1 地址范围：0x02000000，大小 0x100000 = 1MB
+            ranges;                 // 地址映射：子地址与父地址相同
+        };
+
+        // aips2 节点：AIPS2 外设总线，范围 0x02100000 ~ 0x021FFFFF
+        aips2: aips-bus@02100000 {
+            compatible = "fsl,aips-bus", "simple-bus";
+            #address-cells = <1>;
+            #size-cells = <1>;
+            reg = <0x02100000 0x100000>;  // AIPS2 地址范围：0x02100000，大小 1MB
+            ranges;
+        };
+
+        // aips3 节点：AIPS3 外设总线，范围 0x02200000 ~ 0x022FFFFF
+        aips3: aips-bus@02200000 {
+            compatible = "fsl,aips-bus", "simple-bus";
+            #address-cells = <1>;
+            #size-cells = <1>;
+            reg = <0x02200000 0x100000>;  // AIPS3 地址范围：0x02200000，大小 1MB
+            ranges;
+        };
+
+        // ecspi1 节点：ECSPI1 控制器
+        // 注意：它的寄存器地址 0x02008000 实际位于 AIPS1 范围内。
+        // 设备树不强制要求父子层级与地址范围一致，但惯例上可放到 aips1 下。
+        ecspi1: ecspi@02008000 {
+            compatible = "fsl,imx6ul-ecspi", "fsl,imx51-ecspi";  // 兼容性：i.MX6UL/i.MX51 ECSPI
+            #address-cells = <1>;   // 子节点 reg 中地址占 1 个 cell
+            #size-cells = <0>;      // 子节点 reg 中没有长度字段
+            reg = <0x02008000 0x4000>;  // 寄存器起始地址 0x02008000，大小 0x4000 = 16KB
+            status = "disabled";        // 状态：disabled 表示默认不使能
+        };
+
+        // rngb 节点：随机数发生器
+        // 注意：它的寄存器地址 0x02284000 实际位于 AIPS3 范围内。
+        rngb: rngb@02284000 {
+            compatible = "fsl,imx6ul-rng", "imx-rng";  // 兼容性：i.MX6UL 随机数发生器
+            reg = <0x02284000 0x4000>;  // 寄存器起始地址 0x02284000，大小 0x4000 = 16KB
+        };
+    };
+};
