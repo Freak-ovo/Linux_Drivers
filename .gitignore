@@ -10,9 +10,15 @@
 
 # 内核模块编译产生的文件
 *.cmd
+*.d
 Module.symvers
 modules.order
+.tmp/
 .tmp_versions/
+
+# 设备树编译产物
+*.dtb
+*.dtbo
 
 # 编译/链接产物
 *.elf
@@ -29,6 +35,9 @@ modules.order
 ledAPP
 newchrledAPP
 chrdevbaseAPP
+beepAPP
+*APP
+app
 
 # Windows 下编译出来的可执行文件
 *.exe
@@ -86,8 +95,13 @@ Thumbs.db
 passwords.txt
 *.key
 .env
+!.env.example
 
-# 补充的通用规则
+
+# ==========================================
+# 8. 通用补充规则
+# ==========================================
+
 *.a
 *.so
 *.so.*
