@@ -7,7 +7,7 @@
 # 1. 基础路径与工具链配置
 # ==========================================
 # 内核源码目录 (必须指向已编译过的内核源码)
-KERNELDIR := /home/leo/Linux/LinuxCore
+KERNELDIR := /home/leo/workspace/Linux/LinuxCore
 
 # 获取当前工程所在的绝对路径
 CURRENT_PATH := $(shell pwd)

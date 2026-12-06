@@ -8,7 +8,7 @@
 # 这里必须指向“已经配置并编译过”的内核源码目录
 # 目录中应该已经有 .config、Module.symvers、
 # include/generated/autoconf.h 等文件
-KERNELDIR := /home/leo/Linux/LinuxCore
+KERNELDIR := /home/leo/workspace/Linux/LinuxCore
 
 
 # 获取当前驱动源码所在目录
